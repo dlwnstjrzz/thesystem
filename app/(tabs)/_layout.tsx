@@ -1,8 +1,8 @@
+import Text from '@/components/CustomText';
+import { LayoutGrid, Heart, Zap, Crown } from 'lucide-react-native';
 import { Tabs } from 'expo-router';
 import React from 'react';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
@@ -12,22 +12,45 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: '#000000',
+        tabBarInactiveTintColor: '#A0A0A0',
         headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 1,
+          borderTopColor: '#E5E7EB',
+          height: 70,
+          paddingTop: 10,
+          paddingBottom: 12,
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: '일상 측정',
+          tabBarIcon: ({ color, focused }) => <LayoutGrid size={32} color={color} strokeWidth={2.5} fill={focused ? '#000000' : 'transparent'} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="stats"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: '캐릭터 스탯',
+          tabBarIcon: ({ color, focused }) => <Heart size={32} color={color} strokeWidth={2.5} fill={focused ? '#000000' : 'transparent'} />,
+        }}
+      />
+      <Tabs.Screen
+        name="status"
+        options={{
+          title: '태스크 현황',
+          tabBarIcon: ({ color, focused }) => <Zap size={32} color={color} strokeWidth={2.5} fill={focused ? '#000000' : 'transparent'} />,
+        }}
+      />
+      <Tabs.Screen
+        name="achievements"
+        options={{
+          title: '업적',
+          tabBarIcon: ({ color, focused }) => <Crown size={32} color={color} strokeWidth={2.5} fill={focused ? '#000000' : 'transparent'} />,
         }}
       />
     </Tabs>
